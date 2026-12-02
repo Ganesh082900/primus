@@ -1,69 +1,68 @@
-import Image from "next/image";
+import Link from "next/link";
+import Icon from "@/components/Icon";
+import { Process } from "@/components/Sections";
+
+const handoffs = [
+  ["Storefront", "A shopper reserves the last jacket online.", "The catalog shows which branch has the right size. A reservation holds that unit so the shop floor doesn't sell it twice."],
+  ["Store floor", "The right branch gets the pickup request.", "Staff see the size, colour and order reference together. They can pack the jacket and mark it ready without re-entering the order."],
+  ["Customer care", "The shopper knows when to come in.", "A pickup update points the shopper to the right counter. If plans change, support can work from the same order record."],
+  ["Planning", "A pickup becomes a buying signal.", "Compare reservations with completed pickups by branch. A pattern of missed pickups might call for better reminders, not more stock."],
+];
+
+const paths = [
+  ["01", "Launch a sales channel", "Choose a storefront, point of sale or self-service experience that fits how your customers shop.", "/platform", "Explore the platform"],
+  ["02", "Connect the tools you own", "Start with the handoff your team handles in a spreadsheet. Map the integration before replacing the system.", "/services", "Explore development services"],
+  ["03", "Adapt to your industry", "A fashion pickup, a cafe order and a grocery delivery need different workflows. Find the one closest to yours.", "/solutions", "Explore retail solutions"],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero-bg border-b border-line">
+        <div className="container-x hero-y grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow">Primus / Connected commerce</p>
+            <h1 className="text-display mt-5 font-bold text-heading">One order. <span className="text-gradient">Both sides of the counter.</span></h1>
+            <p className="text-lead mt-6 max-w-xl text-body">Your shopper sees a jacket they want. Your team sees stock, a pickup and a dozen moving parts. Primus brings the storefront, software and people behind that order together.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#order-story" className="btn-primary">Follow the order <span aria-hidden="true">&darr;</span></a>
+              <a href="#starting-points" className="btn-secondary">Find my starting point</a>
+            </div>
+          </div>
+          <figure className="order-ticket overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
+            <figcaption className="flex items-center justify-between gap-3 bg-surface-inverse px-6 py-4 font-mono text-xs uppercase tracking-widest text-on-inverse"><span>Primus / Field notes</span><span>Example 001</span></figcaption>
+            <div className="p-6 sm:p-9">
+              <p className="eyebrow">Pickup slip</p><p className="mt-2 text-3xl font-bold text-heading">Canvas jacket</p>
+              <p className="mt-2 text-body">Olive / Medium / Qty 1</p>
+              <div className="my-6 border-t border-dashed border-line-strong" />
+              <ol className="grid grid-cols-3 gap-2" aria-label="Example order progress">
+                {["Reserved", "Packed", "Collected"].map((label, i) => <li key={label} className="ticket-stop border-t-2 border-primary pt-3 text-sm font-semibold text-heading"><span className="mb-1 block font-mono text-xs text-muted">0{i + 1}</span>{label}</li>)}
+              </ol>
+            </div>
+          </figure>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+      <section id="order-story" className="section scroll-mt-16">
+        <div className="container-x grid items-start gap-8 lg:grid-cols-2">
+          <div><p className="eyebrow">Inside the order / Illustrative workflow</p><h2 className="text-title mt-3 max-w-md font-bold text-heading">Four teams. The same jacket.</h2><p className="mt-4 max-w-md text-body">Open each handoff to see what changes for the next person in line.</p></div>
+          <div className="border-t border-line">
+            {handoffs.map(([team, title, text], i) => (
+              <details key={team} name="order-handoff" open={i === 0} className="group border-b border-line py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4"><span><span className="block font-mono text-xs text-primary">0{i + 1} / {team}</span><span className="mt-2 block text-lg font-semibold text-heading">{title}</span></span><span aria-hidden="true" className="text-primary motion-safe:transition-transform group-open:rotate-45">+</span></summary>
+                <p className="handoff-copy mt-3 max-w-lg text-body">{text}</p>
+              </details>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+      <section id="starting-points" className="section scroll-mt-16 bg-surface-muted"><div className="container-x">
+        <p className="eyebrow">Plan your project</p><h2 className="text-title mt-3 font-bold text-heading">Which part needs work first?</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">{paths.map(([number, title, text, href, label]) => (
+          <Link key={href} href={href} className="card flex flex-col"><span className="font-mono text-sm text-primary">{number} /</span><h3 className="mt-5 text-xl font-semibold text-heading">{title}</h3><p className="my-4 flex-1 text-body">{text}</p><span className="flex items-center gap-2 font-semibold text-primary">{label}<Icon name="arrow" className="h-4 w-4" /></span></Link>
+        ))}</div>
+      </div></section>
+      <Process />
+      <section className="section bg-surface-inverse text-on-inverse"><div className="container-x"><h2 className="text-title font-bold">Bring us one tricky handoff.</h2><p className="text-lead my-5 max-w-xl text-on-inverse-muted">Tell us where an order gets stuck today and what a better experience would look like for your team.</p><Link href="/contact" className="btn-inverse">Discuss your workflow</Link></div></section>
+    </>
   );
 }

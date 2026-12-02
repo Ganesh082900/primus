@@ -1,26 +1,311 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   DESIGN TOKENS — the single source of truth for the Primus theme.
+   Change a value here and it updates across the whole site.
+   ========================================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ---- Brand palette (edit these to re-brand) ---- */
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --accent-500: #06b6d4;
+  --accent-600: #0891b2;
+  --success-500: #059669;
+  --success-50: #ecfdf5;
+
+  /* ---- Neutral palette ---- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --neutral-900: #0f172a;
+  --neutral-950: #020617;
+
+  /* ---- Semantic roles (components only use these) ---- */
+  --primary: var(--brand-600);
+  --primary-strong: var(--brand-700);
+  --primary-light: var(--brand-500);
+  --primary-soft: var(--brand-100);
+  --primary-softer: var(--brand-50);
+  --accent: var(--accent-500);
+  --accent-strong: var(--accent-600);
+  --success: var(--success-500);
+  --success-soft: var(--success-50);
+
+  --surface: var(--neutral-0);
+  --surface-muted: var(--neutral-50);
+  --surface-hover: var(--neutral-100);
+  --surface-inverse: var(--neutral-950);
+
+  --heading: var(--neutral-900);
+  --body-strong: var(--neutral-700);
+  --body: var(--neutral-600);
+  --muted: var(--neutral-500);
+  --subtle: var(--neutral-400);
+
+  --line: var(--neutral-200);
+  --line-strong: var(--neutral-300);
+  --line-inverse: var(--neutral-800);
+
+  --on-primary: var(--neutral-0);
+  --on-inverse: var(--neutral-0);
+  --on-inverse-muted: var(--neutral-400);
+
+  --gradient-brand: linear-gradient(135deg, var(--primary-light), var(--accent));
+  --gradient-brand-strong: linear-gradient(135deg, var(--primary), var(--accent-strong));
+  --gradient-hero:
+    radial-gradient(60rem 30rem at 10% -10%, color-mix(in srgb, var(--primary-light) 15%, transparent), transparent),
+    radial-gradient(50rem 30rem at 100% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent),
+    var(--surface-muted);
+
+  /* ---- Motion ---- */
+  --transition: 150ms ease;
+
+  /* ---- Responsive layout (fluid between mobile and desktop) ---- */
+  --container-max: 80rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+  --hero-y: clamp(3.5rem, 10vw, 7rem);
+
+  /* ---- Fluid type scale ---- */
+  --text-display: clamp(2.25rem, 5vw + 1rem, 4rem);
+  --text-title: clamp(1.875rem, 3vw + 0.75rem, 2.75rem);
+  --text-lead: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* Short landscape screens (phones sideways, small laptops): tighten vertical rhythm */
+@media (orientation: landscape) and (max-height: 600px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --section-y: 3rem;
+    --hero-y: 2.5rem;
+    --text-display: clamp(2rem, 4vw, 3rem);
   }
 }
 
+/* Ultra-wide screens (21:9 and wider): allow a wider content area */
+@media (min-aspect-ratio: 21/9) and (min-width: 1600px) {
+  :root {
+    --container-max: 96rem;
+  }
+}
+
+/* Tall portrait screens (tablets upright): add breathing room to heroes */
+@media (orientation: portrait) and (min-width: 768px) {
+  :root {
+    --hero-y: clamp(5rem, 12vh, 9rem);
+  }
+}
+
+/* Corner radius scale — overrides Tailwind's rounded-sm/md/lg/xl everywhere */
+@theme {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+/* Expose tokens to Tailwind as utilities: bg-primary, text-heading, border-line, aspect-card... */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-light: var(--primary-light);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-softer: var(--primary-softer);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-inverse: var(--surface-inverse);
+
+  --color-heading: var(--heading);
+  --color-body-strong: var(--body-strong);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-inverse: var(--line-inverse);
+
+  --color-on-primary: var(--on-primary);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-inverse-muted: var(--on-inverse-muted);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Aspect ratios: use as aspect-square, aspect-video, aspect-photo, aspect-card... */
+  --aspect-square: 1 / 1;
+  --aspect-video: 16 / 9;
+  --aspect-photo: 4 / 3;
+  --aspect-card: 3 / 2;
+  --aspect-portrait: 3 / 4;
+  --aspect-story: 9 / 16;
+  --aspect-wide: 21 / 9;
+  --aspect-banner: 3 / 1;
+  --aspect-golden: 1.618 / 1;
+}
+
+/* =========================================================================
+   BASE
+   ========================================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes order-arrive {
+  from { opacity: 0.4; transform: translateY(0.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order-ticket, .ticket-stop, details[open] > .handoff-copy {
+    animation: order-arrive 360ms ease-out backwards;
+  }
+  .ticket-stop:nth-child(2) { animation-delay: 120ms; }
+  .ticket-stop:nth-child(3) { animation-delay: 240ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card:hover { translate: none; }
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface);
+  color: var(--heading);
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================================
+   REUSABLE UTILITIES
+   ========================================================================= */
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding-inline: var(--gutter);
+}
+
+@utility section {
+  padding-block: var(--section-y);
+}
+
+@utility hero-y {
+  padding-block: var(--hero-y);
+}
+
+@utility text-display {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+@utility text-title {
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@utility text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.75;
+}
+
+@utility btn {
+  @apply rounded-md;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+@utility btn-primary {
+  @apply btn bg-primary text-on-primary shadow-sm hover:bg-primary-strong;
+}
+
+@utility btn-secondary {
+  @apply btn border border-line-strong bg-surface text-heading hover:bg-surface-muted;
+}
+
+@utility btn-inverse {
+  @apply btn bg-surface text-primary-strong hover:bg-surface-hover;
+}
+
+@utility btn-ghost-inverse {
+  @apply btn border border-on-inverse/40 text-on-inverse hover:bg-on-inverse/10;
+}
+
+@utility card {
+  @apply border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg rounded-lg;
+}
+
+@utility icon-tile {
+  @apply grid h-12 w-12 shrink-0 place-items-center bg-primary-softer text-primary rounded-md;
+}
+
+@utility eyebrow {
+  @apply text-sm font-semibold uppercase tracking-wider text-primary;
+}
+
+@utility hero-bg {
+  background: var(--gradient-hero);
+}
+
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-brand-gradient-strong {
+  background-image: var(--gradient-brand-strong);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(90deg, var(--primary), var(--accent));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Media frame that keeps any aspect ratio and crops content to fit */
+@utility media {
+  position: relative;
+  overflow: hidden;
+  @apply rounded-lg;
+  background: var(--surface-muted);
+
+  & > img,
+  & > video,
+  & > iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
