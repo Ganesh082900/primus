@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import OrderDiagram from "@/components/OrderDiagram";
 import { Process } from "@/components/Sections";
 
 const handoffs = [
@@ -18,23 +19,22 @@ const paths = [
 export default function Home() {
   return (
     <>
-      <section className="hero-bg border-b border-line">
+      <section className="chapter-hero">
         <div className="container-x hero-y grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow">Primus / Connected commerce</p>
-            <h1 className="text-display mt-5 font-bold text-heading">One order. <span className="text-gradient">Both sides of the counter.</span></h1>
-            <p className="text-lead mt-6 max-w-xl text-body">Your shopper sees a jacket they want. Your team sees stock, a pickup and a dozen moving parts. Primus brings the storefront, software and people behind that order together.</p>
+            <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-primary-soft bg-surface/80 px-3 py-2"><span aria-hidden="true" className="size-2 rounded-full bg-primary" /> Connected commerce studio</p>
+            <h1 className="text-display mt-5 font-bold text-heading">Retail works better <span className="text-gradient">together.</span></h1>
+            <p className="text-lead mt-6 max-w-xl text-body">Bring your online store, shop floor and operations into sync. Primus pairs commerce software with the people who design, build and connect it.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#order-story" className="btn-primary">Follow the order <span aria-hidden="true">&darr;</span></a>
               <a href="#starting-points" className="btn-secondary">Find my starting point</a>
             </div>
           </div>
-          <figure className="order-ticket overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
-            <figcaption className="flex items-center justify-between gap-3 bg-surface-inverse px-6 py-4 font-mono text-xs uppercase tracking-widest text-on-inverse"><span>Primus / Field notes</span><span>Example 001</span></figcaption>
-            <div className="p-6 sm:p-9">
-              <p className="eyebrow">Pickup slip</p><p className="mt-2 text-3xl font-bold text-heading">Canvas jacket</p>
-              <p className="mt-2 text-body">Olive / Medium / Qty 1</p>
-              <div className="my-6 border-t border-dashed border-line-strong" />
+          <figure className="order-ticket order-stage overflow-hidden rounded-xl p-3 sm:p-4">
+            <figcaption className="flex items-center justify-between gap-3 px-3 py-2 font-mono text-xs uppercase tracking-widest text-on-inverse"><span>Commerce layers</span><span>Fig. 001</span></figcaption>
+            <OrderDiagram />
+            <div className="rounded-lg bg-surface p-4 sm:p-6">
+              <p className="eyebrow">Example / Click &amp; collect</p><p className="my-3 text-xl font-bold text-heading">One canvas jacket</p>
               <ol className="grid grid-cols-3 gap-2" aria-label="Example order progress">
                 {["Reserved", "Packed", "Collected"].map((label, i) => <li key={label} className="ticket-stop border-t-2 border-primary pt-3 text-sm font-semibold text-heading"><span className="mb-1 block font-mono text-xs text-muted">0{i + 1}</span>{label}</li>)}
               </ol>
@@ -45,9 +45,9 @@ export default function Home() {
       <section id="order-story" className="section scroll-mt-16">
         <div className="container-x grid items-start gap-8 lg:grid-cols-2">
           <div><p className="eyebrow">Inside the order / Illustrative workflow</p><h2 className="text-title mt-3 max-w-md font-bold text-heading">Four teams. The same jacket.</h2><p className="mt-4 max-w-md text-body">Open each handoff to see what changes for the next person in line.</p></div>
-          <div className="border-t border-line">
+          <div className="space-y-3">
             {handoffs.map(([team, title, text], i) => (
-              <details key={team} name="order-handoff" open={i === 0} className="group border-b border-line py-4">
+              <details key={team} name="order-handoff" open={i === 0} className="group rounded-md border border-line bg-surface p-5 open:border-primary-soft open:bg-primary-softer">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4"><span><span className="block font-mono text-xs text-primary">0{i + 1} / {team}</span><span className="mt-2 block text-lg font-semibold text-heading">{title}</span></span><span aria-hidden="true" className="text-primary motion-safe:transition-transform group-open:rotate-45">+</span></summary>
                 <p className="handoff-copy mt-3 max-w-lg text-body">{text}</p>
               </details>
