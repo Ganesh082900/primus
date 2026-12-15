@@ -7,19 +7,19 @@
 
 :root {
   /* ---- Brand palette (edit these to re-brand) ---- */
-  --brand-50: #eef2ff;
-  --brand-100: #e0e7ff;
-  --brand-500: #6366f1;
-  --brand-600: #4f46e5;
-  --brand-700: #4338ca;
-  --accent-500: #06b6d4;
-  --accent-600: #0891b2;
+  --brand-50: #f2efff;
+  --brand-100: #e1d9fb;
+  --brand-500: #8871df;
+  --brand-600: #6044ac;
+  --brand-700: #462e83;
+  --accent-500: #f5ae86;
+  --accent-600: #9a4c54;
   --success-500: #059669;
   --success-50: #ecfdf5;
 
   /* ---- Neutral palette ---- */
   --neutral-0: #ffffff;
-  --neutral-50: #f8fafc;
+  --neutral-50: #f9f8fc;
   --neutral-100: #f1f5f9;
   --neutral-200: #e2e8f0;
   --neutral-300: #cbd5e1;
@@ -29,7 +29,7 @@
   --neutral-700: #334155;
   --neutral-800: #1e293b;
   --neutral-900: #0f172a;
-  --neutral-950: #020617;
+  --neutral-950: #211a35;
 
   /* ---- Semantic roles (components only use these) ---- */
   --primary: var(--brand-600);
@@ -64,12 +64,13 @@
   --gradient-brand: linear-gradient(135deg, var(--primary-light), var(--accent));
   --gradient-brand-strong: linear-gradient(135deg, var(--primary), var(--accent-strong));
   --gradient-hero:
-    radial-gradient(60rem 30rem at 10% -10%, color-mix(in srgb, var(--primary-light) 15%, transparent), transparent),
-    radial-gradient(50rem 30rem at 100% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent),
+    radial-gradient(ellipse at 93% 18%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 51%),
+    radial-gradient(ellipse at 60% 95%, var(--primary-soft), transparent 65%),
     var(--surface-muted);
 
   /* ---- Motion ---- */
-  --transition: 150ms ease;
+  --transition: 220ms cubic-bezier(.2,.7,.2,1);
+  --surface-shadow: 0 10px 32px -20px color-mix(in srgb, var(--surface-inverse) 35%, transparent);
 
   /* ---- Responsive layout (fluid between mobile and desktop) ---- */
   --container-max: 80rem;
@@ -108,10 +109,10 @@
 
 /* Corner radius scale — overrides Tailwind's rounded-sm/md/lg/xl everywhere */
 @theme {
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-sm: 0.65rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.4rem;
+  --radius-xl: 2rem;
 }
 
 /* Expose tokens to Tailwind as utilities: bg-primary, text-heading, border-line, aspect-card... */
@@ -220,7 +221,8 @@ iframe {
 @utility text-display {
   font-size: var(--text-display);
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
 @utility text-title {
@@ -235,7 +237,7 @@ iframe {
 }
 
 @utility btn {
-  @apply rounded-md;
+  @apply rounded-full;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -243,11 +245,12 @@ iframe {
   padding: 0.75rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
-  transition: all var(--transition);
+  transition: background-color var(--transition), box-shadow var(--transition);
 }
 
 @utility btn-primary {
   @apply btn bg-primary text-on-primary shadow-sm hover:bg-primary-strong;
+  background-image: linear-gradient(120deg, transparent, var(--primary-strong));
 }
 
 @utility btn-secondary {
@@ -263,7 +266,12 @@ iframe {
 }
 
 @utility card {
-  @apply border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg rounded-lg;
+  @apply border border-line bg-surface p-6 rounded-lg;
+  box-shadow: var(--surface-shadow);
+  &:is(a) {
+    transition: border-color var(--transition), box-shadow var(--transition);
+    &:hover { border-color: var(--primary-light); box-shadow: 0 12px 34px -18px var(--primary-light); }
+  }
 }
 
 @utility icon-tile {
@@ -271,7 +279,7 @@ iframe {
 }
 
 @utility eyebrow {
-  @apply text-sm font-semibold uppercase tracking-wider text-primary;
+  @apply font-mono text-xs font-semibold uppercase tracking-widest text-primary;
 }
 
 @utility hero-bg {
@@ -287,10 +295,25 @@ iframe {
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(90deg, var(--primary), var(--accent));
+  background-image: linear-gradient(110deg, var(--primary), var(--accent-strong));
   background-clip: text;
   color: transparent;
 }
+
+.chapter-hero {
+  margin: clamp(.5rem, 1.5vw, 1.5rem) auto 0;
+  width: min(calc(100% - 1.5rem), calc(var(--container-max) + 2rem));
+  border-radius: var(--radius-xl);
+  background: var(--gradient-hero);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.order-stage {
+  background: radial-gradient(ellipse at 55% 35%, var(--primary-strong), transparent 68%), var(--surface-inverse);
+  box-shadow: var(--surface-shadow);
+}
+
+:focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; }
 
 /* Media frame that keeps any aspect ratio and crops content to fit */
 @utility media {

@@ -14,7 +14,7 @@ export function SectionHeading({ eyebrow, title, text, center = true }) {
 
 export function PageHero({ eyebrow, title, text }) {
   return (
-    <section className="hero-bg border-b border-line">
+    <section className="chapter-hero">
       <div className="container-x hero-y text-center">
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="text-display mx-auto mt-3 max-w-3xl font-bold text-heading">{title}</h1>

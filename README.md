@@ -1,5 +1,7 @@
 # primus
 
+Primus is a connected commerce studio. The homepage follows a single pickup order from storefront to planning, then routes visitors to platform, development and industry offerings. Shared page heroes use the same lilac-to-apricot backdrop as the homepage; the order diagram uses theme colours rather than an external image.
+
 ## Theming
 
 All design tokens live in `src/app/globals.css`:
